@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: UPS
+    folder: UPS
+    type: file
+    options:
+      path: /var/lib/tableros

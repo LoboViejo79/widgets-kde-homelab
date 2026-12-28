@@ -1,0 +1,9 @@
+{
+  "titulo": "Monitoreo de la UPS",
+  "nombre_ups": "ups",
+  "tension_nominal": 220,
+  "tolerancia_pct": 10,
+  "frecuencia_nominal": 50,
+  "apagado_automatico": false,
+  "autonomia_medida": null
+}

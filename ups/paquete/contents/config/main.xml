@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="pestana" type="String"><default>Ahora</default></entry>
+    <entry name="rango" type="String"><default>24h</default></entry>
+    <entry name="opacidad" type="Int"><default>92</default><min>20</min><max>100</max></entry>
+  </group>
+</kcfg>

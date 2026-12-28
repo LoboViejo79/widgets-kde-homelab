@@ -1,0 +1,220 @@
+{
+  "groups": [
+    {
+      "name": "ups",
+      "rules": [
+        {
+          "record": "ups:valida",
+          "expr": "((up{job=\"nut-ups\"} == 1 and (time() - timestamp(up{job=\"nut-ups\"}) < 11)) and on(job,instance) (max by(job,instance) (network_ups_tools_ups_status{job=\"nut-ups\",flag=~\"OL|OB|LB|BOOST|TRIM|OVER|CHRG|DISCHRG|RB|BYPASS|CAL|OFF|FSD|SD|HB\"}) == 1) unless on(job,instance) (network_ups_tools_error{job=\"nut-ups\"} != 0)) or (0 * up{job=\"nut-ups\"})"
+        },
+        {
+          "record": "ups:input_voltage",
+          "expr": "network_ups_tools_input_voltage{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:output_voltage",
+          "expr": "network_ups_tools_output_voltage{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:input_frequency",
+          "expr": "network_ups_tools_input_frequency{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:battery_charge",
+          "expr": "network_ups_tools_battery_charge{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:battery_charge_low",
+          "expr": "network_ups_tools_battery_charge_low{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:battery_runtime",
+          "expr": "network_ups_tools_battery_runtime{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:ups_load",
+          "expr": "network_ups_tools_ups_load{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:outlet_1_status",
+          "expr": "network_ups_tools_outlet_1_status{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "record": "ups:ups_status",
+          "expr": "network_ups_tools_ups_status{job=\"nut-ups\"} and on(job,instance) (ups:valida == 1)"
+        },
+        {
+          "alert": "UPSOB",
+          "expr": "ups:ups_status{flag=\"OB\"} == 1",
+          "for": "0s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Transferencia a batería",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSLB",
+          "expr": "ups:ups_status{flag=\"LB\"} == 1",
+          "for": "0s",
+          "labels": {
+            "severity": "critica",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Batería baja",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSOVER",
+          "expr": "ups:ups_status{flag=\"OVER\"} == 1",
+          "for": "0s",
+          "labels": {
+            "severity": "critica",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Sobrecarga",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSBOOST",
+          "expr": "ups:ups_status{flag=\"BOOST\"} == 1",
+          "for": "0s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Elevación de tensión",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSTRIM",
+          "expr": "ups:ups_status{flag=\"TRIM\"} == 1",
+          "for": "0s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Reducción de tensión",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSTension",
+          "expr": "ups:input_voltage < 198 or ups:input_voltage > 242",
+          "for": "15s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Tensión fuera de la banda de referencia",
+            "description": "Ver el tablero de la UPS."
+          },
+          "keep_firing_for": "10s"
+        },
+        {
+          "alert": "UPSFrecuencia",
+          "expr": "ups:input_frequency < 49 or ups:input_frequency > 51",
+          "for": "15s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Frecuencia fuera de la banda de referencia",
+            "description": "Ver el tablero de la UPS."
+          },
+          "keep_firing_for": "10s"
+        },
+        {
+          "alert": "UPSSinDatos",
+          "expr": "ups:valida == 0 or absent(ups:valida)",
+          "for": "30s",
+          "labels": {
+            "severity": "critica",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Sin lectura válida de la UPS",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSBateriaUmbral",
+          "expr": "ups:battery_charge <= ups:battery_charge_low",
+          "for": "5s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Batería en el umbral informado por el equipo",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSAutonomia",
+          "expr": "ups:battery_runtime < 600 and on(job,instance) (ups:ups_status{flag=\"OB\"} == 1)",
+          "for": "5s",
+          "labels": {
+            "severity": "critica",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Menos de diez minutos estimados en batería",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSDisco75",
+          "expr": "ups_disco_usado_pct >= 75",
+          "for": "1m",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Ocupación del volumen histórico superior o igual a 75 %",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSDisco85",
+          "expr": "ups_disco_usado_pct >= 85",
+          "for": "1m",
+          "labels": {
+            "severity": "critica",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Ocupación del volumen histórico superior o igual a 85 %",
+            "description": "Ver el tablero de la UPS."
+          }
+        },
+        {
+          "alert": "UPSRegistroAtrasado",
+          "expr": "time() - ups_registro_cursor_segundos > 30 or absent(ups_registro_cursor_segundos)",
+          "for": "30s",
+          "labels": {
+            "severity": "aviso",
+            "origen": "ups"
+          },
+          "annotations": {
+            "summary": "Registro auxiliar sin procesar muestras recientes",
+            "description": "Ver el tablero de la UPS."
+          }
+        }
+      ]
+    }
+  ]
+}

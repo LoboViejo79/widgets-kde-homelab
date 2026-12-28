@@ -1,0 +1,20 @@
+apiVersion: 1
+datasources:
+  # El tablero busca estas dos fuentes por su uid: no los cambies.
+  - name: UPS Prometheus
+    type: prometheus
+    uid: ups-prom
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      httpMethod: POST
+      timeInterval: 5s
+  - name: UPS Eventos
+    type: frser-sqlite-datasource
+    uid: ups-eventos
+    access: proxy
+    jsonData:
+      path: /datos/registro.db
+      pathOptions: mode=ro
+      attachLimit: 0

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "LoboViejo79" }],
+        "Category": "System Information",
+        "Description": "Tensión y estado de la UPS en la barra de tareas; al hacer clic se abre el detalle",
+        "Icon": "battery-ups",
+        "Id": "io.github.loboviejo79.ups.barra",
+        "Website": "https://github.com/LoboViejo79",
+        "License": "GPL-3.0-or-later",
+        "Name": "UPS en la barra",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

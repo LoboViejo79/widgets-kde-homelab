@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "LoboViejo79" }],
+        "Category": "System Information",
+        "Description": "Estado de la luz y de la UPS, con los mismos datos que el tablero de Grafana",
+        "Icon": "battery-ups",
+        "Id": "io.github.loboviejo79.ups",
+        "Website": "https://github.com/LoboViejo79",
+        "License": "GPL-3.0-or-later",
+        "Name": "Monitoreo de la UPS",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
