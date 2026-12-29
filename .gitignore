@@ -1,0 +1,17 @@
+# Nunca publicar claves, configuración ni historial
+.env
+*.env
+clave
+clave.*
+config.json
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+*.log
+
+# Archivos que se generan solos
+__pycache__/
+*.pyc
+.directory
